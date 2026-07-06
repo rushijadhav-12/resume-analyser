@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-heading: 'Space Grotesk', sans-serif;
+
+    /* Bright and Breezy Light Theme Bliss Palette */
+    --background: 0 0% 100%;                  /* #FFFFFF */
+    --foreground: 212 50% 12%;                /* Deep navy text */
+
+    --card: 206 60% 98%;                      /* Very soft azure `#F7FAFD` */
+    --card-foreground: 212 50% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 212 50% 12%;
+
+    --primary: 212 76% 59%;                   /* Vibrant Blue `#4A90E2` */
+    --primary-foreground: 0 0% 100%;          /* White */
+
+    --secondary: 206 64% 91%;                 /* Very Light Blue `#D9EAF7` */
+    --secondary-foreground: 212 76% 25%;      /* Dark Blue */
+
+    --muted: 0 0% 94%;                        /* Light Gray `#F0F0F0` */
+    --muted-foreground: 212 20% 45%;
+
+    --accent: 206 64% 91%;                    /* Very Light Blue `#D9EAF7` */
+    --accent-foreground: 212 76% 25%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 211 63% 79%;                    /* Soft Sky Blue `#A9C9EA` */
+    --input: 211 63% 79%;
+    --ring: 212 76% 59%;
+    --radius: 0.75rem;
+
+    /* Glass variables for Light theme */
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(74, 144, 226, 0.15);
+    --glass-card-bg-start: rgba(255, 255, 255, 0.8);
+    --glass-card-bg-end: rgba(240, 240, 240, 0.65);
+    --glass-card-border: rgba(74, 144, 226, 0.12);
+    --glass-hover-border: rgba(74, 144, 226, 0.4);
+    --glass-hover-shadow: rgba(74, 144, 226, 0.2);
+  }
+
+  .dark {
+    /* Bright and Breezy Light Theme Bliss Palette */
+    --background: 0 0% 100%;                  /* #FFFFFF */
+    --foreground: 212 50% 12%;                /* Deep navy text */
+
+    --card: 206 60% 98%;                      /* Very soft azure `#F7FAFD` */
+    --card-foreground: 212 50% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 212 50% 12%;
+
+    --primary: 212 76% 59%;                   /* Vibrant Blue `#4A90E2` */
+    --primary-foreground: 0 0% 100%;          /* White */
+
+    --secondary: 206 64% 91%;                 /* Very Light Blue `#D9EAF7` */
+    --secondary-foreground: 212 76% 25%;      /* Dark Blue */
+
+    --muted: 0 0% 94%;                        /* Light Gray `#F0F0F0` */
+    --muted-foreground: 212 20% 45%;
+
+    --accent: 206 64% 91%;                    /* Very Light Blue `#D9EAF7` */
+    --accent-foreground: 212 76% 25%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 211 63% 79%;                    /* Soft Sky Blue `#A9C9EA` */
+    --input: 211 63% 79%;
+    --ring: 212 76% 59%;
+    --radius: 0.75rem;
+
+    /* Glass variables for Light theme */
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(74, 144, 226, 0.15);
+    --glass-card-bg-start: rgba(255, 255, 255, 0.8);
+    --glass-card-bg-end: rgba(240, 240, 240, 0.65);
+    --glass-card-border: rgba(74, 144, 226, 0.12);
+    --glass-hover-border: rgba(74, 144, 226, 0.4);
+    --glass-hover-shadow: rgba(74, 144, 226, 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Glassmorphism Classes mapping to variables */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, var(--glass-card-bg-start) 0%, var(--glass-card-bg-end) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-card-border);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: var(--glass-hover-border);
+  box-shadow: 0 10px 30px -10px var(--glass-hover-shadow);
+  transform: translateY(-2px);
+}
+
+/* Glowing text and pulses */
+.text-glow-primary {
+  text-shadow: 0 0 20px rgba(74, 144, 226, 0.35);
+}
+
+.text-glow-emerald {
+  text-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-glow 3s infinite ease-in-out;
+}

@@ -1,0 +1,26 @@
+#!/bin/sh
+# ----------------------------------------------------------------------------
+# Lightweight Maven Wrapper shell script for Unix
+# ----------------------------------------------------------------------------
+
+MVN_VERSION="3.9.6"
+M2_DIR="$HOME/.m2/wrapper/dists"
+
+if [ ! -d "$M2_DIR/apache-maven-$MVN_VERSION" ]; then
+    echo "Downloading Maven $MVN_VERSION..."
+    mkdir -p "$M2_DIR"
+    curl -Lf -o /tmp/maven.zip "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/$MVN_VERSION/apache-maven-$MVN_VERSION-bin.zip"
+    echo "Extracting Maven..."
+    unzip -q /tmp/maven.zip -d "$M2_DIR"
+    rm /tmp/maven.zip
+fi
+
+# Find the exact directory name
+for d in "$M2_DIR"/apache-maven-$MVN_VERSION*; do
+    if [ -d "$d" ]; then
+        M2_HOME="$d"
+        break
+    fi
+done
+
+exec "$M2_HOME/bin/mvn" "$@"
